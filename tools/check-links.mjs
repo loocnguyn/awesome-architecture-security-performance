@@ -11,7 +11,7 @@ const problems = [];
 const repos = new Map();
 
 for (const file of files) {
-  const text = readFileSync(file, 'utf8');
+  const text = readFileSync(file, 'utf8').replace(/`[^`\n]+`/g, ''); // links inside code are examples
   const listed = new Set();
   for (const [, url] of text.matchAll(/\]\(([^)\s]+)\)/g)) {
     const repo = url.match(/^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/?$/)?.[1];

@@ -1,29 +1,45 @@
 # Awesome Architecture, Security and Performance
 
-Build it well, keep it safe, make it fast. Reference architectures, best practices, security scanners and performance
-tools, in one place.
+Reference architectures, best practices, security scanners and performance tools, with checklists you can run on your own project.
 
-More is being added. Every link here was checked on GitHub.
+## Check your project
 
-## Architecture
+Go through the items marked **Must** first. They are the ones that hurt most when missed.
 
-- [system-design-primer](https://github.com/donnemartin/system-design-primer): learn to design large systems, from the basics up.
-- [system-design-101](https://github.com/ByteByteGoHq/system-design-101): system design explained with pictures.
-- [awesome-software-architecture](https://github.com/mehdihadeli/awesome-software-architecture): articles, videos and samples on architecture.
-- [dotnet/eShop](https://github.com/dotnet/eShop): Microsoft's reference online shop in .NET.
-- [CleanArchitecture](https://github.com/jasontaylordev/CleanArchitecture): a Clean Architecture template for ASP.NET Core.
+| Checklist | Items | Covers |
+| :-- | --: | :-- |
+| [Architecture](checklists/architecture.md) | 46 | Modules, API design, migrations, background jobs, tests, documents |
+| [Security](checklists/security.md) | 66 | Secrets, login, access control, payments, CI, containers, AI features |
+| [Performance](checklists/performance.md) | 45 | Queries, caching, web page speed, load tests, monitoring |
 
-## Security
+## Scan it automatically
 
-- [OWASP Cheat Sheet Series](https://github.com/OWASP/CheatSheetSeries): short, practical guides on one security topic each.
-- [Gitleaks](https://github.com/gitleaks/gitleaks): find keys and passwords committed to Git.
-- [Trivy](https://github.com/aquasecurity/trivy): find known vulnerabilities in dependencies and container images.
-- [Semgrep](https://github.com/semgrep/semgrep): find unsafe code with readable rules.
-- [ZAP](https://github.com/zaproxy/zaproxy): test a running web app for holes. Use it only on apps you may test.
+Copy [scan.yml](.github/workflows/scan.yml) to `.github/workflows/scan.yml` in your repository. On every pull request and once a week it runs three free scanners:
 
-## Performance
+| Scanner | Finds |
+| :-- | :-- |
+| [Gitleaks](https://github.com/gitleaks/gitleaks) | Keys and passwords anywhere in the Git history |
+| [Trivy](https://github.com/aquasecurity/trivy) | Dependencies with known vulnerabilities, unsafe Docker and cloud configuration |
+| [Semgrep](https://github.com/semgrep/semgrep) | Unsafe code, such as SQL injection |
 
-- [Lighthouse](https://github.com/GoogleChrome/lighthouse): score a web page and see what slows it down.
-- [k6](https://github.com/grafana/k6): load test an API or a site with short scripts.
-- [BenchmarkDotNet](https://github.com/dotnet/BenchmarkDotNet): measure C# code properly.
-- [PgHero](https://github.com/ankane/pghero): find slow PostgreSQL queries and missing indexes.
+It needs no account or key. A red check means something was found: open the job to see the file and line.
+Scanners miss things, above all broken access control, so use the security checklist too.
+
+## Find a tool or an example
+
+| List | Repositories | Start with |
+| :-- | --: | :-- |
+| [Architecture](lists/architecture.md) | 71 | [System Design 101](https://github.com/ByteByteGoHq/system-design-101), then a reference app in your language |
+| [Best practices](lists/best-practices.md) | 42 | [Zalando API guidelines](https://github.com/zalando/restful-api-guidelines), [Node.js best practices](https://github.com/goldbergyoni/nodebestpractices) |
+| [Security](lists/security.md) | 101 | [OWASP Cheat Sheets](https://github.com/OWASP/CheatSheetSeries) |
+| [Performance](lists/performance.md) | 91 | [Lighthouse](https://github.com/GoogleChrome/lighthouse) for pages, [k6](https://github.com/grafana/k6) for servers |
+
+A check runs every week to find repositories that were archived, moved or deleted.
+
+## Use it with an AI agent
+
+Give your agent [skills/project-review/SKILL.md](skills/project-review/SKILL.md) and ask it to review your project. It goes through the checklists and reports each problem with its file and line.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). The lists and checklists are [CC0](LICENSE): use them however you like. Each linked repository has its own license.
