@@ -34,6 +34,8 @@ Scanners miss things, above all broken access control, so use the security check
 | [Security](lists/security.md) | 101 | [OWASP Cheat Sheets](https://github.com/OWASP/CheatSheetSeries) |
 | [Performance](lists/performance.md) | 91 | [Lighthouse](https://github.com/GoogleChrome/lighthouse) for pages, [k6](https://github.com/grafana/k6) for servers |
 
+Designing a database? [Awesome Database Schemas](https://github.com/loocnguyn/awesome-database-schemas) has ten tested PostgreSQL designs to start from.
+
 A check runs every week to find repositories that were archived, moved or deleted.
 
 ## Use it with an AI agent
