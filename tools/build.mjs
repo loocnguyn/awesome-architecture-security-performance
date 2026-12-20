@@ -14,7 +14,8 @@ const anchor = (title) => title.toLowerCase().replaceAll(/[^\w ]/g, "").replaceA
 
 // README.md holds the order, the item counts and the short descriptions.
 const readme = read("README.md");
-const rows = (folder) => [...readme.matchAll(new RegExp(`^\\| \\[(.+?)\\]\\(${folder}/([\\w-]+)\\.md\\) \\| (\\d+) \\| (.+?) \\|$`, "gm"))];
+const rows = (folder) =>
+  [...readme.matchAll(/^\| \[(.+?)\]\((checklists|lists)\/([\w-]+)\.md\) \| (\d+) \| (.+?) \|$/gm)].filter((row) => row[2] === folder);
 
 function groups(path, marker, parse) {
   const result = [];
@@ -33,7 +34,7 @@ function groups(path, marker, parse) {
   return result.filter((group) => group.items.length);
 }
 const count = (list) => list.reduce((sum, group) => sum + group.items.length, 0);
-function checked(kind, [, name, slug, total, line], marker, parse) {
+function checked(kind, [, name, , slug, total, line], marker, parse) {
   const found = groups(`${kind}/${slug}.md`, marker, parse);
   if (count(found) !== Number(total)) throw new Error(`${kind}/${slug}.md has ${count(found)} items, README.md says ${total}`);
   return { name, slug, line, total: Number(total), groups: found };
