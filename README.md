@@ -2,6 +2,8 @@
 
 Reference architectures, best practices, security scanners and performance tools, with checklists you can run on your own project.
 
+**Tick the checklists and search the tools on the website: https://loocnguyn.github.io/awesome-architecture-security-performance/**
+
 ## Check your project
 
 Go through the items marked **Must** first. They are the ones that hurt most when missed.
